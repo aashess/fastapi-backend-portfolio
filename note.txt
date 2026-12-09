@@ -1,0 +1,45 @@
+
+
+instalize the fastapi project... with uv or pip
+
+uv init .
+
+install required package. with
+
+uv add package_name
+
+Manage File Structure...
+make one app/src is the root container for all the source code.
+
+    /core - used for global configeration (like loading .env variable using
+                pydantic BaseSetting)
+                - it contains config.py file to ensure there will be setting for global configuration.
+
+    /router  - used for api endpoint organized by feature
+                they are grouped using APIRouter() and later imported into main.py
+
+
+    /db  - used to contain models.py and session.py
+            - models contains db schemas (how how row and column looks like and what data they contain)
+
+Schemas are not database tables.
+
+Models = Database structure.
+
+Schemas = API data structure.
+
+
+    /models  - used for db tables and relationship
+
+    /schemas - Defines pydantic model, These are used to validate incoming request data
+
+    /crud    - Contains helper functions responsible for communicating with database
+                (ex. fetching email from request by ID) keeping database quaries seperate from
+                route logic.
+
+
+
+
+config - Done
+models - database column.
+
